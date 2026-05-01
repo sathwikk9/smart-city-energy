@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart City Energy ML Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">INT 6203 Machine Learning Final Project</p>
+        <h1>Smart City Building Energy Footprint</h1>
+      </div>
+      <nav aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#eda">EDA</a>
+        <a href="#modeling">Modeling</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero-grid">
+        <div class="summary-panel">
+          <p class="eyebrow">Predictive Objective</p>
+          <h2>Estimate monthly building energy use and surface planning actions.</h2>
+          <p>
+            This dashboard presents the complete project pipeline: data quality, EDA,
+            leakage-safe preprocessing, model comparison, fine-tuning, final test
+            performance, feature importance, and planning recommendations.
+          </p>
+          <div class="action-row">
+            <a class="button primary" href="../outputs/reports/Smart_City_Energy_Final_Report.docx">Report</a>
+            <a class="button" href="../data/Smart_City_Energy_Preprocessed.csv">Clean Dataset</a>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="band compact">
+        <div class="section-head">
+          <p class="eyebrow">Final Model Snapshot</p>
+          <h2>Gradient Boosting was selected because it delivered the strongest validation accuracy.</h2>
+        </div>
+        <div class="wide-chart">
+          <img src="../outputs/figures/11_predicted_vs_actual.png" alt="Predicted vs actual final model plot" />
+          <div class="insight-list">
+            <h3>Presentation Talking Points</h3>
+            <p>The project is supervised regression because the target is continuous monthly kWh.</p>
+            <p>RMSE emphasizes expensive misses on peak-demand buildings; MAE explains typical error.</p>
+            <p>All imputation, capping, scaling, and encoding are inside cross-validation to avoid leakage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Seven-Step ML Workflow</p>
+          <h2>Built to match the assignment rubric.</h2>
+        </div>
+        <div class="timeline">
+          <article>
+            <span>01</span>
+            <h3>Big Picture</h3>
+            <p>Stakeholders, supervised regression framing, batch learning, RMSE/MAE/R² metrics.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Get Data</h3>
+            <p>Loaded 5,200 buildings and profiled missing values, variable types, and target quality.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Visualize</h3>
+            <p>Distribution, box plot, scatter, heatmap, violin, and bar-chart evidence.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Prepare</h3>
+            <p>Median/mode imputation, outlier capping, ordinal/one-hot encoding, robust scaling.</p>
+          </article>
+          <article>
+            <span>05</span>
+            <h3>Train</h3>
+            <p>Compared Ridge Regression, Random Forest, and Gradient Boosting with learning curves.</p>
+          </article>
+          <article>
+            <span>06</span>
+            <h3>Fine-Tune</h3>
+            <p>Cross-validated Gradient Boosting hyperparameters and evaluated the held-out test set once.</p>
+          </article>
+          <article>
+            <span>07</span>
+            <h3>Present</h3>
+            <p>Converted performance, residuals, and feature importance into planning recommendations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="eda" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Exploratory Data Analysis</p>
+          <h2>Evidence before modeling.</h2>
+        </div>
+        <div class="visual-grid">
+          <figure>
+            <img src="../outputs/figures/02_target_distribution.png" alt="Energy target distribution" />
+            <figcaption>Right-skewed monthly energy demand makes RMSE and MAE both necessary.</figcaption>
+          </figure>
+          <figure>
+            <img src="../outputs/figures/03_outlier_boxplots.png" alt="Outlier box plots" />
+            <figcaption>Large floor areas, occupant counts, appliance ages, and demand values require careful treatment.</figcaption>
+          </figure>
+          <figure>
+            <img src="../outputs/figures/05_correlation_heatmap.png" alt="Correlation heatmap" />
+            <figcaption>Occupancy and building age are meaningful numeric signals for consumption.</figcaption>
+          </figure>
+          <figure>
+            <img src="../outputs/figures/06_building_type_violin.png" alt="Energy by building type" />
+            <figcaption>Building type shifts both central tendency and spread of monthly energy use.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="modeling" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Model Comparison</p>
+          <h2>Side-by-side validation results.</h2>
+        </div>
+        <div class="split">
+          <div>
+            <div class="bars" id="modelBars"></div>
+            <table id="modelTable">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>CV RMSE</th>
+                  <th>CV MAE</th>
+                  <th>CV R²</th>
+                  <th>Train R²</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="figure-stack">
+            <img src="../outputs/figures/learning_curve_gradient_boosting.png" alt="Gradient Boosting learning curve" />
+            <img src="../outputs/figures/13_feature_importance.png" alt="Feature importance" />
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="section-head">
+          <p class="eyebrow">Tuning + Diagnostics</p>
+          <h2>Final model checks for performance and reliability.</h2>
+        </div>
+        <div class="visual-grid two">
+          <figure>
+            <img src="../outputs/figures/10_tuning_heatmap.png" alt="Gradient Boosting tuning heatmap" />
+            <figcaption>Lower learning rates with more estimators performed best in cross-validation.</figcaption>
+          </figure>
+          <figure>
+            <img src="../outputs/figures/12_residuals.png" alt="Residual plot" />
+            <figcaption>Residuals are centered near zero, with wider errors among high-consumption buildings.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>Smart City Energy ML Dashboard</span>
+      <span>Local project server</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

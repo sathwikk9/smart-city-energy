@@ -1,0 +1,95 @@
+{
+  "rows": 5200,
+  "columns": 18,
+  "target": "Monthly_Energy_kWh",
+  "best_model": "Gradient Boosting",
+  "best_params": {
+    "model__learning_rate": 0.035,
+    "model__max_depth": 3,
+    "model__min_samples_leaf": 8,
+    "model__n_estimators": 520,
+    "model__subsample": 0.85
+  },
+  "best_cv_rmse": 5445.534139190139,
+  "test_metrics": {
+    "RMSE": 5361.9760443302675,
+    "MAE": 2066.936612019286,
+    "R2": 0.819052217901041,
+    "Baseline_RMSE_Reduction_Pct": 57.462042585596684
+  },
+  "train_metrics": {
+    "RMSE": 4393.665383927619,
+    "MAE": 1744.0993837167264,
+    "R2": 0.8813581067918741,
+    "Baseline_RMSE_Reduction_Pct": 65.55556747337445
+  },
+  "top_positive_correlations": {
+    "Num_Occupants": 0.2441,
+    "Building_Age_Yrs": 0.1402,
+    "Occupants_per_100sqm": 0.0805
+  },
+  "top_negative_correlations": {
+    "Solar_Panels": -0.0419,
+    "Smart_Device_Density": -0.0625,
+    "Year_Built": -0.1402
+  },
+  "missing_counts": {
+    "Building_ID": 0,
+    "Building_Type": 0,
+    "Year_Built": 0,
+    "Floor_Area_sqm": 0,
+    "Num_Floors": 0,
+    "Num_Occupants": 0,
+    "Avg_Monthly_Temp_C": 0,
+    "Humidity_Pct": 210,
+    "HVAC_Type": 293,
+    "Solar_Panels": 0,
+    "Insulation_Rating": 409,
+    "Avg_Appliance_Age_Yrs": 175,
+    "District": 0,
+    "Neighborhood_Income_Level": 232,
+    "Green_Space_Score": 122,
+    "Num_Smart_Devices": 0,
+    "Windows_to_Wall_Pct": 0,
+    "Monthly_Energy_kWh": 0
+  },
+  "outlier_summary": [
+    {
+      "feature": "Floor_Area_sqm",
+      "lower_bound": -190.04999999999995,
+      "upper_bound": 665.75,
+      "outlier_count": 49,
+      "example_buildings": "BLD00103, BLD00220, BLD00286, BLD00373, BLD00478, BLD00480, BLD00538, BLD00661"
+    },
+    {
+      "feature": "Num_Occupants",
+      "lower_bound": -230.0,
+      "upper_bound": 682.0,
+      "outlier_count": 25,
+      "example_buildings": "BLD00044, BLD00113, BLD00590, BLD00932, BLD01256, BLD01282, BLD01625, BLD01822"
+    },
+    {
+      "feature": "Avg_Appliance_Age_Yrs",
+      "lower_bound": -3.3999999999999986,
+      "upper_bound": 19.0,
+      "outlier_count": 35,
+      "example_buildings": "BLD00020, BLD00035, BLD00050, BLD00075, BLD00306, BLD00427, BLD01374, BLD01415"
+    },
+    {
+      "feature": "Monthly_Energy_kWh",
+      "lower_bound": -13594.191250000002,
+      "upper_bound": 38355.738750000004,
+      "outlier_count": 278,
+      "example_buildings": "BLD00024, BLD00040, BLD00106, BLD00178, BLD00185, BLD00235, BLD00242, BLD00257"
+    }
+  ],
+  "feature_engineering": [
+    "Building_Age_Yrs",
+    "Area_per_Floor_sqm",
+    "Occupants_per_100sqm",
+    "Temp_Deviation_C",
+    "Glass_Load_Index",
+    "Smart_Device_Density"
+  ],
+  "clean_dataset": "data/Smart_City_Energy_Preprocessed.csv"
+}

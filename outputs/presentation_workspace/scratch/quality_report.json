@@ -1,0 +1,24 @@
+{
+  "workspace": "/Users/sathwik/Desktop/SEM 3/ML/mlproject/outputs/presentation_workspace",
+  "pptx": "/Users/sathwik/Desktop/SEM 3/ML/mlproject/outputs/reports/Smart_City_Energy_Final_Presentation.pptx",
+  "checks": {
+    "pptx_package": {
+      "slide_count": 10,
+      "media_count": 9,
+      "chart_count": 1,
+      "zero_byte_media": [],
+      "invalid_png_media": [],
+      "placeholder_text": [],
+      "debug_line_colors": [],
+      "slide_numbers": [],
+      "warnings": [],
+      "failures": []
+    },
+    "output_hygiene": {
+      "output_dir": "/Users/sathwik/Desktop/SEM 3/ML/mlproject/outputs/presentation_workspace/output",
+      "unexpected_files": []
+    }
+  },
+  "failures": [],
+  "warnings": []
+}

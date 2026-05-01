@@ -1,0 +1,19 @@
+Variable Name,Measurement Scale,Data Type,Description,Typical Range / Categories,Known Issues / Notes
+Building_ID,Nominal,String,Unique alphanumeric identifier for each building record (e.g. BLD00001). Not a predictive feature.,,None expected
+Building_Type,Nominal,String (Categorical),Primary use category of the building.,"Residential, Commercial, Industrial, Educational, Healthcare",None expected
+Year_Built,Discrete,Integer,The calendar year in which the building was constructed.,1950 – 2023,Possible for very old or very new buildings
+Floor_Area_sqm,Continuous,Float,Total internal floor area of the building measured in square metres.,30 – 850 (typical); outliers present above 5 000,Right-skewed; large outliers present
+Num_Floors,Discrete,Integer,Total number of above-ground storeys in the building.,1 – 34,Occasional high-rise outliers
+Num_Occupants,Discrete,Integer,Typical number of people (residents or employees) that occupy the building daily.,1 – 450 (typical); outliers present above 1 200,Right-skewed; large outliers present
+Avg_Monthly_Temp_C,Continuous,Float,Average outdoor temperature (Celsius) recorded during the month of the reading.,-12 to 46,Extremes represent polar or desert-climate records
+Humidity_Pct,Continuous,Float,Average relative humidity (%) recorded at the building location for that month.,8 – 96,~3.8 % missing; sensor malfunctions
+HVAC_Type,Nominal,String (Categorical),"Type of Heating, Ventilation & Air-Conditioning system installed.","Central HVAC, Split System, Heat Pump, Radiant Heating, Window Unit",~5.5 % missing; system not recorded for older buildings
+Solar_Panels,Binary,Integer (0/1),"Indicates whether photovoltaic solar panels are installed on the building (1 = Yes, 0 = No).",0 or 1,None expected
+Insulation_Rating,Ordinal,String (Ordinal Categorical),"Official thermal insulation quality rating of the building envelope. A = best, E = worst.","A, B, C, D, E",~8.2 % missing; rating not assessed for some buildings
+Avg_Appliance_Age_Yrs,Continuous,Float,Average age (years) of the major electrical appliances installed in the building.,0 – 22 (typical); outliers 55–110 present (data-entry errors),~3.1 % missing; right-skewed with extreme outliers
+District,Nominal,String (Categorical),City district or administrative zone where the building is located.,"Downtown, Uptown, Suburbs, Industrial Zone, University District, Waterfront, Old Town",None expected
+Neighborhood_Income_Level,Ordinal,String (Ordinal Categorical),General socioeconomic income classification of the surrounding neighbourhood.,"High, Medium, Low",~4.4 % missing; classification unavailable for some areas
+Green_Space_Score,Continuous,Float,"Composite score (0–10) reflecting the proportion of parks, gardens and trees within 500 m of the building. Higher = greener environment.",0.0 – 10.0,~2.2 % missing
+Num_Smart_Devices,Discrete,Integer,"Number of IoT/smart-home devices installed in the building (thermostats, smart meters, automated lighting, etc.).",0 – 50,None expected
+Windows_to_Wall_Pct,Continuous,Float,Percentage of the exterior wall surface area that consists of windows or glazing. Higher values increase heat gain/loss.,5 – 80 %,None expected
+Monthly_Energy_kWh,Continuous,Float,"** TARGET VARIABLE ** Total electrical energy consumed by the building during the recorded month, in kilowatt-hours (kWh). This is the variable your model must predict.",80 – ~110 000 (outliers present),Right-skewed; major outliers present

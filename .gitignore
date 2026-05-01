@@ -1,0 +1,8 @@
+.DS_Store
+.Rhistory
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+outputs/.matplotlib/
+outputs/reports/rendered_report/
+outputs/presentation_workspace/node_modules/
