@@ -36,6 +36,12 @@ Then open:
 http://127.0.0.1:8765/dashboard/
 ```
 
+After GitHub Pages is enabled, the public dashboard URL will be:
+
+```text
+https://sathwikk9.github.io/smart-city-energy/
+```
+
 ## Deploy on GitHub Pages
 
 This project is ready for GitHub Pages. The root `index.html` automatically opens the dashboard in `dashboard/`.
